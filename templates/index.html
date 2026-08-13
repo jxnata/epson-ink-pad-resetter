@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖨️ Epson Ink Pad Resetter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-check {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-check:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-reset {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-reset:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .status-card.show {
+            display: block;
+        }
+
+        .counter {
+            margin-bottom: 15px;
+        }
+
+        .counter-name {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .counter-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .counter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+
+        .counter-fill.critical {
+            background: #ff6b6b;
+        }
+
+        .counter-percentage {
+            font-size: 12px;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #667eea;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 25px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .printer-list {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .printer-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+
+        .printer-item:last-child {
+            border-bottom: none;
+        }
+
+        .printer-item:hover {
+            background: #f8f9ff;
+        }
+
+        .printer-item.selected {
+            background: #eef0ff;
+            border-left: 3px solid #667eea;
+        }
+
+        .printer-item input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #667eea;
+        }
+
+        .printer-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .printer-pid {
+            font-size: 12px;
+            color: #999;
+            margin-left: auto;
+        }
+
+        .btn-detect {
+            width: 100%;
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .btn-detect:hover {
+            background: #5568d3;
+        }
+
+        .btn-reset-usb {
+            width: 100%;
+            padding: 12px 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-reset-usb:hover {
+            background: #ff5252;
+        }
+
+        .btn-reset-usb:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .no-printers {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            padding: 20px;
+        }
+
+        .warning-badge {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            font-size: 11px;
+            padding: 2px 7px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .guide-box {
+            background: #f0f4ff;
+            border: 1px solid #c5d0f5;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #334;
+            display: none;
+        }
+
+        .guide-box.show {
+            display: block;
+        }
+
+        .guide-box h4 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .guide-box ol {
+            margin: 0;
+            padding-left: 18px;
+            line-height: 1.8;
+        }
+
+        .guide-box .guide-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #667;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Epson Ink Reset</h1>
+            <p>Reset your waste ink pad in seconds</p>
+        </div>
+
+        <div id="message" class="message"></div>
+        <div id="loading" class="loading">
+            <div class="spinner"></div>Working...
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" id="tabUsb" onclick="switchTab('usb')">USB (cable)</div>
+            <div class="tab" id="tabWifi" onclick="switchTab('wifi')">Wi-Fi / Rede</div>
+        </div>
+
+        <!-- USB Tab -->
+        <div id="contentUsb" class="tab-content active">
+            <button class="btn-detect" onclick="detectPrinters()">Detect USB printer</button>
+            <div id="printerListContainer" style="display:none">
+                <div class="printer-list" id="printerList"></div>
+            </div>
+            <div class="button-group">
+                <button class="btn-check" id="btnStatusUsb" onclick="checkUsbStatus()" disabled>Read counters</button>
+                <button class="btn-reset-usb" id="btnResetUsb" onclick="resetUsb()" disabled>Reset pad counter</button>
+            </div>
+            <small style="color:#999; display:block; margin-top:8px; text-align:center;">
+                Printer must be powered on and connected by USB cable
+            </small>
+
+            <div id="usbPads" class="guide-box" style="display:none"></div>
+
+            <div class="guide-box show" id="guideBox">
+                <h4>How to use</h4>
+                <ol>
+                    <li>Requires libusb: <code>brew install libusb</code></li>
+                    <li>Hit <strong>Read counters</strong> first &mdash; it only reads, and it proves
+                        the protocol works on this printer</li>
+                    <li>After the reset, <strong>power the printer off and on with its physical button</strong> &mdash;
+                        the EEPROM is only committed on a power cycle</li>
+                    <li>If you see &ldquo;Resource busy&rdquo; or &ldquo;Access denied&rdquo;, CUPS is holding
+                        the interface:<br>
+                        <code>cancel -a -x &amp;&amp; sudo launchctl stop org.cups.cupsd</code><br>
+                        (restore it with <code>sudo launchctl start org.cups.cupsd</code> afterwards)</li>
+                </ol>
+                <p class="guide-note">
+                    <strong>There is no button combination that resets the waste pad counter.</strong>
+                    The button trick that circulates online is the ink level reset (ink charge)
+                    and it does not touch this counter. The only way is writing to the
+                    EEPROM, which is what this app does.
+                </p>
+                <p class="guide-note">
+                    Zeroing the counter only removes the software lock: the pad is still soaked.
+                    If it is saturated, ink will leak from the base &mdash; worth replacing or
+                    washing the pad afterwards.
+                </p>
+            </div>
+        </div>
+
+        <!-- Wi-Fi Tab -->
+        <div id="contentWifi" class="tab-content">
+            <div class="form-group">
+                <label for="printerIp">Printer IP address</label>
+                <input
+                    type="text"
+                    id="printerIp"
+                    placeholder="Ex: 192.168.1.100"
+                    value="192.168.1.100"
+                >
+                <small style="color: #999; margin-top: 5px; display: block;">
+                    Printer menu → Network → Wi-Fi → Status
+                </small>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-check" onclick="checkStatus()">Check status</button>
+                <button class="btn-reset" id="btnReset" onclick="resetPrinter()" disabled>Reset</button>
+            </div>
+
+            <div id="statusCard" class="status-card">
+                <div id="countersContainer"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><a href="https://github.com/jxnata/epson-ink-pad-resetter" target="_blank">GitHub</a> | 100% free and open source</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedPrinterId = null;
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+            document.getElementById('content' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+        }
+
+        async function detectPrinters() {
+            setLoading(true);
+            try {
+                const res = await fetch('/api/usb/list');
+                const data = await res.json();
+                setLoading(false);
+
+                const container = document.getElementById('printerListContainer');
+                const list = document.getElementById('printerList');
+                container.style.display = 'block';
+
+                if (!data.success) {
+                    list.innerHTML = `<div class="no-printers">${data.error}</div>`;
+                    return;
+                }
+
+                if (data.printers.length === 0) {
+                    list.innerHTML = '<div class="no-printers">No Epson USB printer found.<br>Check the cable and that the printer is powered on.</div>';
+                    document.getElementById('btnResetUsb').disabled = true;
+                    return;
+                }
+
+                list.innerHTML = '';
+                let firstPrinterId = null;
+                data.printers.forEach((p, i) => {
+                    const item = document.createElement('div');
+                    const isFirst = i === 0;
+                    item.className = 'printer-item' + (isFirst ? ' selected' : '');
+
+                    const unknownBadge = p.supported ? '' : '<span class="warning-badge">chaves desconhecidas</span>';
+
+                    item.innerHTML = `
+                        <input type="radio" name="printer" value="${p.product_id}" ${isFirst ? 'checked' : ''} onchange="selectPrinter('${p.product_id}', this.parentElement)">
+                        <span class="printer-name">${p.model}${unknownBadge}</span>
+                        <span class="printer-pid">${p.product_id}</span>
+                    `;
+                    list.appendChild(item);
+                    if (isFirst) firstPrinterId = p.product_id;
+                });
+
+                selectedPrinterId = firstPrinterId;
+                const allUnknown = data.printers.every(p => !p.supported);
+                document.getElementById('btnResetUsb').disabled = false;
+                document.getElementById('btnStatusUsb').disabled = false;
+
+                if (allUnknown) {
+                    showMessage('Epson device detected, but the model is not in the key table. Each model has its own rkey/wkey — without them the printer rejects the write.', 'error');
+                } else {
+                    showMessage(`${data.printers.length} device(s) found`, 'success');
+                }
+            } catch (err) {
+                setLoading(false);
+                showMessage('Error: ' + err.message, 'error');
+            }
+        }
+
+        function selectPrinter(pid, el) {
+            document.querySelectorAll('.printer-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedPrinterId = pid;
+        }
+
+        function renderPads(title, pads) {
+            const box = document.getElementById('usbPads');
+            const rows = pads.map(pad => {
+                const cells = pad.values.map(v =>
+                    `${v.addr}=${v.value === null ? '??' : '0x' + v.value.toString(16).padStart(2, '0')}`
+                ).join('&nbsp;&nbsp;');
+                return `<li><strong>${pad.desc}</strong><br><code>${cells}</code></li>`;
+            }).join('');
+            box.innerHTML = `<h4>${title}</h4><ol>${rows}</ol>`;
+            box.style.display = 'block';
+            box.classList.add('show');
+        }
+
+        async function checkUsbStatus() {
+            if (!selectedPrinterId) {
+                showMessage('Select a printer first', 'error');
+                return;
+            }
+            setLoading(true);
+            try {
+                const res = await fetch('/api/usb/status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ product_id: selectedPrinterId }),
+                });
+                const data = await res.json();
+                setLoading(false);
+
+                if (!data.success) {
+                    showMessage(data.error, 'error');
+                    return;
+                }
+                renderPads(`Current counters (${data.model})`, data.pads);
+                showMessage('Read OK — the protocol is working on this printer.', 'success');
+            } catch (err) {
+                setLoading(false);
+                showMessage('Error: ' + err.message, 'error');
+            }
+        }
+
+        async function resetUsb() {
+            if (!selectedPrinterId) {
+                showMessage('Select a printer first', 'error');
+                return;
+            }
+            if (!confirm('Reset the waste pad counter over USB? This cannot be undone.')) return;
+
+            setLoading(true);
+            try {
+                const res = await fetch('/api/usb/reset', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ product_id: selectedPrinterId }),
+                });
+                const data = await res.json();
+                setLoading(false);
+
+                if (data.success) {
+                    renderPads(`Counters after the reset (${data.model})`, data.pads);
+                    showMessage(data.message, 'success');
+                } else {
+                    if (data.details) {
+                        const failed = data.details.filter(d => !d.ok).map(d => d.addr).join(', ');
+                        showMessage(`${data.error}${failed ? ' Failed addresses: ' + failed : ''}`, 'error');
+                    } else {
+                        showMessage(data.error, 'error');
+                    }
+                }
+            } catch (err) {
+                setLoading(false);
+                showMessage('Error: ' + err.message, 'error');
+            }
+        }
+
+        function showMessage(text, type = 'info') {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.className = 'message show ' + type;
+            setTimeout(() => msg.classList.remove('show'), 6000);
+        }
+
+        function setLoading(show) {
+            document.getElementById('loading').classList.toggle('show', show);
+        }
+
+        function renderWifiPads(model, pads) {
+            const container = document.getElementById('countersContainer');
+            container.innerHTML = `<strong>Modelo: ${model}</strong><br><br>`;
+            container.innerHTML += pads.map(pad => {
+                const cells = pad.values.map(v =>
+                    `${v.addr}=${v.value === null ? '??' : '0x' + v.value.toString(16).padStart(2, '0')}`
+                ).join('&nbsp;&nbsp;');
+                return `<div class="counter">
+                            <div class="counter-name">${pad.desc}</div>
+                            <div class="counter-percentage"><code>${cells}</code></div>
+                        </div>`;
+            }).join('');
+        }
+
+        async function checkStatus() {
+            const ip = document.getElementById('printerIp').value;
+            if (!ip) {
+                showMessage('Enter the printer IP address', 'error');
+                return;
+            }
+
+            setLoading(true);
+            try {
+                const response = await fetch('/api/status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ip })
+                });
+
+                const data = await response.json();
+                setLoading(false);
+
+                if (data.success) {
+                    renderWifiPads(data.model, data.pads);
+                    document.getElementById('statusCard').classList.add('show');
+                    document.getElementById('btnReset').disabled = false;
+                    showMessage('Status checked.', 'success');
+                } else {
+                    showMessage('Error: ' + data.error, 'error');
+                    document.getElementById('btnReset').disabled = true;
+                }
+            } catch (error) {
+                setLoading(false);
+                showMessage('Error: ' + error.message, 'error');
+            }
+        }
+
+        async function resetPrinter() {
+            if (!confirm('🚨 Reset the waste pad counter? This cannot be undone!')) return;
+
+            const ip = document.getElementById('printerIp').value;
+            setLoading(true);
+
+            try {
+                const response = await fetch('/api/reset', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ip })
+                });
+
+                const data = await response.json();
+                setLoading(false);
+
+                if (data.success) {
+                    showMessage('✅ ' + data.message, 'success');
+                    renderWifiPads(data.model, data.pads);
+                } else {
+                    showMessage('Error: ' + data.error, 'error');
+                }
+            } catch (error) {
+                setLoading(false);
+                showMessage('Error: ' + error.message, 'error');
+            }
+        }
+    </script>
+</body>
+</html>
