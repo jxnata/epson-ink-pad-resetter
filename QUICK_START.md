@@ -10,8 +10,8 @@ to print? This gets you printing again.
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/jxnata/epson-ink-pad-resetter.git
-cd epson-ink-pad-resetter
+git clone https://github.com/jxnata/epson-ink-pad-reset.git
+cd epson-ink-pad-reset
 pip3 install -r requirements.txt
 ```
 
@@ -146,5 +146,5 @@ or washing the pad.
 
 ---
 
-Still stuck? [Open an issue](https://github.com/jxnata/epson-ink-pad-resetter/issues)
+Still stuck? [Open an issue](https://github.com/jxnata/epson-ink-pad-reset/issues)
 with your printer model, the full output, and your Python version.

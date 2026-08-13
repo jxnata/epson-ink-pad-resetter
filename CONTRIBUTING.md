@@ -5,7 +5,7 @@ a model works** — or adding one that doesn't.
 
 ## 🐛 Reporting bugs
 
-1. Check whether it's already reported in [Issues](https://github.com/jxnata/epson-ink-pad-resetter/issues)
+1. Check whether it's already reported in [Issues](https://github.com/jxnata/epson-ink-pad-reset/issues)
 2. If not, open one with:
    - **Printer model** (exact, e.g. `L3150`)
    - **Operating system**
@@ -85,7 +85,7 @@ upstream so everyone benefits.
 ## 📚 Project structure
 
 ```
-epson-ink-pad-resetter/
+epson-ink-pad-reset/
 ├── README.md
 ├── QUICK_START.md
 ├── CHANGELOG.md
@@ -105,5 +105,5 @@ epson-ink-pad-resetter/
 
 ## 💬 Questions
 
-Open a [Discussion](https://github.com/jxnata/epson-ink-pad-resetter/discussions)
+Open a [Discussion](https://github.com/jxnata/epson-ink-pad-reset/discussions)
 rather than an issue.
