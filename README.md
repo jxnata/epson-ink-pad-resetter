@@ -1,7 +1,15 @@
 # 🖨️ Epson Ink Pad Resetter
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-green)](https://www.python.org/downloads/)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-green.svg)](https://www.python.org/downloads/)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)](#-quick-start-usb)
+[![Transport](https://img.shields.io/badge/transport-USB%20%28IEEE%201284.4%29%20%7C%20SNMP-orange.svg)](#-how-it-works)
+[![Models](https://img.shields.io/badge/models-26%20L--series-brightgreen.svg)](#-supported-models)
+[![Tested on](https://img.shields.io/badge/verified%20on-Epson%20L120-success.svg)](#-supported-models)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4.svg)](CONTRIBUTING.md)
+
+> **Topics:** `epson` · `waste-ink-counter` · `ink-pad-reset` · `printer` ·
+> `reverse-engineering` · `ieee1284` · `usb` · `snmp` · `right-to-repair` · `python`
 
 **Reset the waste ink pad counter on Epson printers** without paying for tools
 like WICReset or running a sketchy `AdjProg.exe`. Free, open source, and it
